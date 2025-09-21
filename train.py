@@ -52,6 +52,8 @@ class Trainer:
         preprocess_teacher(self.encoder, self.encoder_teacher)
         preprocess_teacher(self.classifier, self.classifier_teacher)
 
+
+
         # optimizers
         self.encoder_optim, self.encoder_sched = \
             get_optim_and_scheduler(self.encoder, self.config["optimizer"]["encoder_optimizer"])
@@ -177,6 +179,8 @@ class Trainer:
                 self.best_val_acc = self.results['val'][self.current_epoch]
                 self.best_val_epoch = self.current_epoch + 1
                 self.logger.save_best_model(self.encoder, self.classifier, self.best_val_acc)
+
+
 
     def do_eval(self, loader):
         correct = 0

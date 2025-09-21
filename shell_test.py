@@ -4,7 +4,7 @@ import argparse
 parser = argparse.ArgumentParser()
 
 parser.add_argument("--domain", "-d", default="sketch", help="Target")
-parser.add_argument("--gpu", "-g", default=0, type=int, help="Gpu ID")
+parser.add_argument("--gpu", "-g", default=[0,1,2,3], type=int, help="Gpu ID")
 parser.add_argument("--times", "-t", default=1, type=int, help="Repeat times")
 
 args = parser.parse_args()
@@ -17,7 +17,7 @@ source.remove(target)
 
 input_dir = './data/datalists/'
 output_dir = './ckpt/'
-ckpt_path = f'./ckpt/PACS_ResNet50/{target}/????/best_model.tar'
+ckpt_path = '/data/ruoqi/SAM/ckpt/PACS_ResNet50/art_painting/2025-09-18-06-46-18/best_model.tar'
 
 config = "PACS/ResNet50"
 
